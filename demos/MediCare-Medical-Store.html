@@ -59,7 +59,7 @@ const iso=d=>d.toISOString().slice(0,10);
 const T=iso(new Date());
 const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
 const dl=d=>Math.ceil((new Date(d)-new Date(T))/864e5);
-let db=null,view='dash',cart=[],clr=false;
+let db=null,view='dash',cart=[];
 try{const r=localStorage.getItem('medicare1');if(r)db=JSON.parse(r)}catch(e){}
 if(!db){db={n:1000,sales:[],meds:[['Paracetamol 500mg','PCM101',400,120,20,25],['Amoxicillin 250mg','AMX22',45,8,15,95],['Cetirizine 10mg','CTZ09',300,60,15,30],['ORS Powder','ORS77',20,35,10,22],['Azithromycin 500mg','AZT5',-10,12,10,120],['Vicks Vaporub 25g','VKS3',500,40,10,85]].map((a,i)=>({id:i+1,name:a[0],batch:a[1],exp:addD(a[2]),qty:a[3],minq:a[4],mrp:a[5]}))}}
 const save=()=>{try{localStorage.setItem('medicare1',JSON.stringify(db))}catch(e){}};
@@ -96,7 +96,7 @@ function eb(d){const l=dl(d);return l<0?'<span class="bd r">Expired</span>':l<=6
 function vStock(){
  $('#m').innerHTML=`<h2>Stock / Inventory</h2><div class="bar"><input id="q" placeholder="Dawai ya batch search karein…" oninput="drawStock()">${can('stock')?'<button class="btn" onclick="form()">+ Nayi dawai</button>':''}</div>
  <div class="c tw"><table><thead><tr><th>Naam</th><th>Batch</th><th>Expiry</th><th>Qty</th><th>MRP</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
- <p class="mu">${me.role=='admin'?'<button class="btn o sm" id="cl" onclick="clearAll()">Saara data saaf karein</button> ':''}Data aapke is device me save hota hai.</p>`;
+ <p class="mu">Sample demo data delete nahi kiya ja sakta. Edit ya naye records sirf isi browser/device mein save honge.</p>`;
  drawStock();
 }
 function drawStock(){
@@ -104,11 +104,9 @@ function drawStock(){
  const L=db.meds.filter(x=>(x.name+x.batch).toLowerCase().includes(q));
  $('#tb').innerHTML=L.length?L.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.batch)}</td><td>${eb(x.exp)}</td>
  <td><span class="bd ${x.qty==0?'r':x.qty<=x.minq?'y':'g'}">${x.qty}</span></td><td>${inr(x.mrp)}</td>
- <td>${can('stock')?`<button class="btn o sm" onclick="form(${x.id})">Edit</button> <button class="btn d sm" onclick="del(${x.id})">${pend==x.id?'Pakka?':'Hatayein'}</button>`:''}</td></tr>`).join(''):'<tr><td colspan="6" class="em">Koi dawai nahi mili. “Nayi dawai” se add karein.</td></tr>';
+ <td>${can('stock')?`<button class="btn o sm" onclick="form(${x.id})">Edit</button> `:''}</td></tr>`).join(''):'<tr><td colspan="6" class="em">Koi dawai nahi mili. “Nayi dawai” se add karein.</td></tr>';
 }
-function clearAll(){const b=$('#cl');if(!clr){clr=true;b.textContent='Pakka? Dobara dabayein';return}clr=false;db.meds=[];db.sales=[];save();render()}
 let pend=null;
-function del(id){if(pend==id){db.meds=db.meds.filter(m=>m.id!=id);save();pend=null}else pend=id;drawStock()}
 function form(id){
  const x=db.meds.find(m=>m.id==id)||{name:'',batch:'',exp:addD(365),qty:0,minq:10,mrp:0};
  const f=(k,l,t='text')=>`<div><label>${l}</label><input id="f_${k}" type="${t}" value="${esc(x[k])}"></div>`;
