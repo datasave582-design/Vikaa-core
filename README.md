@@ -41,3 +41,6 @@ Website par dikhaye gaye sabhi software pages sirf DEMO / PREVIEW ke liye hain. 
 - Image home page ke usi demo card par sab visitors ko dikhegi. `Remove` se default icon thumbnail wapas aa jayega.
 - Is feature ke liye updated `firestore.rules` ko Firebase Console > Firestore Database > Rules mein paste karke Publish karna zaroori hai. Rules mein `demoThumbnails` collection ka public read aur admin-only write rule shamil hai.
 - Image JPG/PNG/WEBP ho sakti hai; admin page use automatically compress karke save karta hai. Firebase Firestore document size limit ka dhyan rakhte hue image chhoti ki jaati hai.
+
+
+Demo sample-data protection: Preloaded sample records cannot be deleted or reset from the demo UI. Users can edit records and add new entries. Demo changes are stored in that visitor's own browser using localStorage and do not change other visitors' data or the delivered product. Clearing browser/site data may still erase that browser's local demo changes.
