@@ -1,0 +1,61 @@
+
+:root{--bg:#f0f7f6;--card:#fff;--ink:#153b3a;--muted:#6c8987;--brand:#087f78;--brand2:#075b58;--line:#dcebe8;--mint:#e2f5f1;--red:#c84d4d;--shadow:0 12px 32px #0c51400f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,Arial}.top{background:linear-gradient(110deg,#063c3c,#087f78);color:#fff;padding:17px max(18px,calc((100% - 1200px)/2));display:flex;align-items:center;gap:13px;flex-wrap:wrap}.logo{width:44px;height:44px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:25px}.top h1{margin:0;font-size:19px}.top small{color:#c6e9e4}.top a{margin-left:auto;color:#fff;text-decoration:none}.wrap{max-width:1200px;margin:auto;padding:20px}.notice{background:#fff8e8;border:1px solid #f1e2bd;border-radius:12px;padding:11px 14px;color:#75571a;margin-bottom:16px}.hero{border-radius:18px;background:linear-gradient(110deg,#dff5ef,#f6fcfa);border:1px solid #cce9e2;padding:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.hero h2{margin:0;font-size:23px}.hero p{margin:4px 0 0;color:var(--muted)}.live{background:#d3f2e7;color:#087453;padding:6px 10px;border-radius:30px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow)}.stat small{color:var(--muted)}.stat b{display:block;font-size:23px;margin-top:5px}.tabs{display:flex;gap:8px;overflow:auto;margin:16px 0}.tabs button,.btn{border:0;border-radius:10px;padding:10px 14px;background:#e3efed;color:#22524f;font-weight:700;cursor:pointer;white-space:nowrap}.tabs button.active,.btn.primary{background:var(--brand);color:white}.btn.dark{background:#174b49;color:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel h3{margin:0 0 13px;font-size:16px}label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.muted{color:var(--muted)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted);background:#f5faf9}.slotgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.slot{padding:12px 5px;border:1px solid var(--line);border-radius:11px;text-align:center;background:#fff;cursor:pointer}.slot.selected{border:2px solid var(--brand);background:var(--mint);color:var(--brand2);font-weight:800}.slot.booked{opacity:.45;text-decoration:line-through;cursor:not-allowed}.token{font-size:42px;font-weight:800;color:var(--brand);letter-spacing:1px}.clock{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}.badge{background:var(--mint);color:var(--brand2);border-radius:30px;padding:4px 9px;font-size:12px}@media(max-width:760px){.wrap{padding:13px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.slotgrid{grid-template-columns:repeat(3,1fr)}.formgrid{grid-template-columns:1fr}.hero h2{font-size:20px}}
+
+
+/* Independent visual language: CareDesk OPD */
+:root{--vk-ink:#073f3d;--vk-accent:#0b8f83;--vk-pale:#e8f7f4;--vk-font:'Segoe UI',sans-serif}
+body{font-family:var(--vk-font)!important;background:#e8f7f4!important;color:#073f3d}
+body header{background:linear-gradient(115deg,#073f3d,#0b8f83)!important;color:#fff!important;box-shadow:0 8px 26px #073f3d25}
+body header a,body header small{color:#fff!important}
+body button,.btn{font-family:var(--vk-font)!important;transition:transform .16s,box-shadow .16s,background .16s}
+body button:hover,.btn:hover{transform:translateY(-1px)}
+body input,body select,body textarea{font-family:var(--vk-font)!important;border:1px solid #0b8f8355!important;background:#fff!important;color:#073f3d!important;outline-color:#0b8f83!important}
+body .card,body .panel{background:#fff;border-color:#0b8f8330!important}
+body .industry-workspace{margin:16px 0 20px;padding:22px;background:#fff;border:1px solid #0b8f8335;border-radius:20px;box-shadow:0 12px 32px #073f3d10}
+.workspace-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.workspace-eyebrow{font-size:10px;font-weight:900;letter-spacing:1.7px;color:#0b8f83}
+.workspace-head h2{margin:8px 0 5px;font-size:23px;color:#073f3d}
+.workspace-head p{margin:0;color:#667085;max-width:620px;line-height:1.5}
+.workspace-counter{padding:11px 14px;border-radius:12px;background:#e8f7f4;color:#073f3d;min-width:150px}
+.workspace-counter strong,.workspace-counter small{display:block}
+.workspace-counter strong{font-size:12px}.workspace-counter small{font-size:10px;margin-top:4px;opacity:.7}
+.industry-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.industry-action{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;min-height:112px;padding:15px!important;background:#e8f7f4!important;color:#073f3d!important;border:1px solid #0b8f8330!important;border-radius:14px!important}
+.industry-action .action-mark{font-size:22px;color:#0b8f83}
+.industry-action b{font-size:14px}.industry-action small{font-size:11px;line-height:1.4;color:#667085}
+.workflow-status{font-size:12px;color:#0b8f83;padding-top:13px;min-height:30px}
+
+/* Clinic: patient sidebar and clinical appointment desk */
+body{background:#eff9f7!important}
+body .wrap{display:grid;grid-template-columns:205px minmax(0,1fr);gap:16px;align-items:start}
+body .notice,body .hero,body .stats{grid-column:1/-1}
+body nav.tabs{grid-column:1;grid-row:4;display:flex;flex-direction:column;gap:6px;position:sticky;top:12px;background:#fff;padding:12px;border-radius:16px;border:1px solid #cde9e4}
+body nav.tabs button{text-align:left;border-radius:10px!important;background:#eef8f6!important;color:#07534d!important;border:0!important;padding:12px!important}
+body nav.tabs button.active{background:#0b8f83!important;color:white!important}
+body #view{grid-column:2;grid-row:4;min-width:0}
+body .hero{background:linear-gradient(110deg,#073f3d,#0b8f83)!important;border-radius:18px!important;color:white}
+body .card{border-radius:15px!important}
+body input,body select,body textarea{border-radius:10px!important;padding:11px!important}
+
+@media(max-width:760px){
+ body .wrap{display:block!important}
+ body #tabs,body nav.tabs{position:relative!important;top:auto!important;grid-column:auto!important;grid-row:auto!important;flex-direction:row!important;overflow-x:auto!important;margin-bottom:14px}
+ body #view{grid-column:auto!important;grid-row:auto!important}
+ .workspace-head{display:block}.workspace-counter{margin-top:12px}
+ .industry-actions{grid-template-columns:1fr}
+}
+
+/* clinic authentication composition */
+.vk-auth-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 18% 15%,#0b8f83,#073f3d 72%)}
+.vk-auth-card{width:min(430px,100%);padding:32px;background:#fff;color:#073f3d;box-shadow:0 28px 90px #073f3d66}
+.vk-auth-card .auth-symbol{font-size:36px;margin-bottom:18px}
+.vk-auth-card>small{display:block;font-size:10px;letter-spacing:1.8px;font-weight:900;color:#0b8f83}
+.vk-auth-card h1{font-size:27px;line-height:1.15;margin:12px 0;color:#073f3d}
+.vk-auth-card p{font-size:13px;color:#687386;line-height:1.55;margin:0 0 22px}
+.vk-auth-card label{display:block;font-size:11px;font-weight:800;margin:12px 0;color:#073f3d}
+.vk-auth-card input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:13px;border:1px solid #0b8f8355;border-radius:9px;background:#e8f7f4;font-size:14px}
+.vk-auth-card button{width:100%;padding:14px;margin:12px 0;background:#0b8f83;color:#fff;border:0;border-radius:9px;font-weight:900;cursor:pointer}
+.vk-auth-card>small:last-child{font-size:10px;letter-spacing:0;color:#8a93a3;text-align:center;font-weight:500}
+.vk-auth-card{border-radius:22px;border-top:5px solid #0b8f83}.vk-auth-card button{border-radius:12px}
+#demoLoginGate{background:radial-gradient(circle at 20% 15%,#0b8f83,#073f3d 75%)!important}
+#demoLoginGate>div,#demoLoginGate .login-card{border-radius:14px!important;border-top:5px solid #0b8f83!important}
