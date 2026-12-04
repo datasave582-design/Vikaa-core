@@ -63,3 +63,5 @@ body input,body select{border-radius:12px!important;padding:12px!important}
 .vk-auth-card{border-radius:28px;border-top:8px solid #315bdc}.vk-auth-card button{border-radius:999px}
 #demoLoginGate{background:radial-gradient(circle at 20% 15%,#315bdc,#101d3a 75%)!important}
 #demoLoginGate>div,#demoLoginGate .login-card{border-radius:26px!important;border-top:5px solid #315bdc!important}
+
+/*sector-ui*/body.vk-shoe{background:#0b0b10;color:#f2f2f2;font-family:Impact,'Arial Black',sans-serif}.vk-shoe header{background:#0b0b10;color:#c6ff00;border-bottom:4px solid #c6ff00;text-transform:uppercase;transform:skewX(-6deg)}.vk-shoe header a{color:#c6ff00}.vk-shoe .card{background:#16161f;border:1px solid #2b2b3a;color:#f2f2f2;border-radius:4px}.vk-shoe .muted{color:#9aa}.vk-shoe .stat{color:#c6ff00}.vk-shoe .tabs button{background:#1f1f2b;color:#fff;border-radius:0;transform:skewX(-12deg);text-transform:uppercase}.vk-shoe .tabs button.active,.vk-shoe .btn{background:#c6ff00;color:#000;border-radius:2px}

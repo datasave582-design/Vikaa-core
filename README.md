@@ -60,3 +60,6 @@ Nine industry demos are included: Medical Pharmacy, Cosmetic Beauty Boutique, Ba
 Demo login for the general retail pages: `admin` / `demo123`. This is only a demonstration gate and is not secure production authentication. Medical and Cosmetic retain their own in-demo staff login workflows. School includes role preview; Clinic includes OPD/token workflow. Data remains browser-local. Do not use fictional demo records as real patient, student, or customer information.
 
 The nine demos are separate industry previews, but a final customer deployment still requires real authentication, server-side permissions, data protection, backup, GST/tax configuration and workflow testing. These previews are not a substitute for production security or regulatory compliance.
+
+## 8. Structure fix (flat files)
+Saari files ab ek hi level par hain (demos/ folder hata diya, duplicate pages hata diye). index.html ke demo links seedhe `bakery-demo.html`, `school-demo.html` jaise hain. Phone se GitHub par upload karte waqt poora zip extract karke saari files root mein daalein. Bakery, Cloth, Shoe, Hardware aur Mobile demos ko alag-alag colour, font aur layout diya gaya hai.

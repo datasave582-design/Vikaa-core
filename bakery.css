@@ -58,3 +58,5 @@ body .industry-workspace{border-radius:24px;background:linear-gradient(135deg,#f
 .vk-auth-card{border-radius:18px;border-top:7px solid #bd713e}.vk-auth-card button{border-radius:11px}
 #demoLoginGate{background:radial-gradient(circle at 20% 15%,#bd713e,#4a291c 75%)!important}
 #demoLoginGate>div,#demoLoginGate .login-card{border-radius:14px!important;border-top:5px solid #bd713e!important}
+
+/*sector-ui*/body.vk-bakery{background:#fff3e3;font-family:Georgia,'Times New Roman',serif}.vk-bakery header{background:linear-gradient(120deg,#b4531f,#f0a35e);color:#fff;border-radius:0 0 28px 28px;padding:20px}.vk-bakery .card,.vk-bakery .btn,.vk-bakery .tabs button{border-radius:22px}.vk-bakery .card{border:2px dashed #f0c9a0;box-shadow:0 8px 20px #b4531f14}.vk-bakery .tabs button{background:#ffe2c2;color:#7a3511}.vk-bakery .tabs button.active{background:#b4531f;color:#fff}.vk-bakery .stat{color:#b4531f}

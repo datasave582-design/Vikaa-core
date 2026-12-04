@@ -59,3 +59,5 @@ body .industry-workspace{border-radius:9px;border-top:5px solid #b76a22}
 .vk-auth-card{border-radius:5px;border-left:9px solid #b76a22}.vk-auth-card button{border-radius:3px;text-transform:uppercase;letter-spacing:1px}
 #demoLoginGate{background:radial-gradient(circle at 20% 15%,#b76a22,#342113 75%)!important}
 #demoLoginGate>div,#demoLoginGate .login-card{border-radius:4px!important;border-top:5px solid #b76a22!important}
+
+/*sector-ui*/body.vk-hardware{background:#d9dadc;color:#1c1c1c;font-family:'Arial Narrow',Arial,sans-serif}.vk-hardware header{background:#ffc400;color:#111;border-bottom:8px solid #111;text-transform:uppercase;font-weight:800}.vk-hardware header a{color:#111}.vk-hardware .card{border-radius:0;border:0;border-left:10px solid #ffc400;background:#f4f4f4}.vk-hardware .tabs{gap:0}.vk-hardware .tabs button{border-radius:0;background:#333;color:#fff;border-right:2px solid #111}.vk-hardware .tabs button.active,.vk-hardware .btn{background:#ffc400;color:#111;border-radius:0}
