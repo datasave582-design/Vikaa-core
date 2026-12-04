@@ -24,3 +24,9 @@ Settings > Pages > Deploy from a branch > main > /root.
   (naam, description, category, demo link, thumbnail image).
 - Customer: Google login > naam + mobile save > Open demo.
 - Dashboard: unique visitors, page visits, customers, demo clicks, enquiries, sabse zyada dekha gaya demo.
+
+## Login na chale to
+- Firebase > Authentication > Sign-in method > Google ON hona chahiye.
+- Authorized domains mein USERNAME.github.io (aur custom domain) add karein.
+- WhatsApp/Instagram ke andar site na kholein: Chrome ya Safari mein kholein (site khud Chrome ka button dikhati hai).
+- Login fail hone par laal box mein error code dikhta hai, wahi bhej dein.

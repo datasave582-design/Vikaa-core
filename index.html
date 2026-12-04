@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1020">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232f5bff%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27%3EV%3C/text%3E%3C/svg%3E"><meta name="description" content="Vikaa Core: billing, stock, school, clinic aur shop management software ke live demos dekhein."><meta name="theme-color" content="#0a1020">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>Vikaa Core | Software Demo Gallery</title><style>:root{--ink:#0a1020;--blue:#2f5bff;--blue2:#1f43d6;--cy:#22d3ee;--tx:#0f172a;--mu:#5a6785;--ln:#e3e8f2;--bg:#f4f6fb;--ok:#0f9d6b;--bad:#d92d4b}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -130,16 +130,32 @@ td{padding:12px;border-bottom:1px solid #eef1f7;vertical-align:middle}
 .wa-float:before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #1fa855;animation:ring 2.6s ease-out infinite;pointer-events:none}
 @keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.3,1.5);opacity:0}}
 footer{padding-bottom:90px}
+
+/* v2 polish */
+.btn-google{background:#fff;color:var(--tx);border-color:var(--ln);box-shadow:0 1px 2px rgba(15,23,42,.08)}.btn-google:hover{border-color:#c5cee0;box-shadow:0 4px 12px rgba(15,23,42,.1)}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,91,255,.15);outline:0}
+.hero{background:radial-gradient(900px 420px at 88% -10%,rgba(47,91,255,.55),transparent 60%),radial-gradient(600px 300px at 0% 100%,rgba(34,211,238,.22),transparent 60%),var(--ink)}
+.hero-in{padding-bottom:96px}@media(min-width:900px){.hero-in{padding-bottom:124px}}
+.eyebrow{display:inline-block;margin-bottom:16px;padding:6px 14px;border-radius:999px;background:rgba(143,176,255,.14);border:1px solid rgba(143,176,255,.3);color:#cfdcff;font-size:13px;font-weight:600}
+.steps{counter-reset:s}.step{position:relative;padding-left:62px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--cy));color:#fff;display:grid;place-items:center;font-weight:800}
+.authmsg{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;position:relative;max-width:1128px;margin:12px auto 0;padding:14px 44px 14px 16px;background:#fff1f3;border:1px solid #ffc9d2;border-radius:12px;color:#8a1030;font-size:14px;width:calc(100% - 32px)}
+.authmsg b{display:block}.authmsg span{display:block;word-break:break-word}.am-act{display:flex;gap:8px;flex-wrap:wrap}
+.am-x{position:absolute;right:8px;top:8px;border:0;background:transparent;font-size:24px;line-height:1;color:#8a1030;cursor:pointer;padding:4px 10px}
+.software-card:hover .demo-btn{background:var(--blue)}
+@media(max-width:560px){#user-label,#admin-user{display:none}.brand{font-size:16px}.logo{width:30px;height:30px}.bar{padding:10px 12px}.btn{padding:10px 13px}.section{padding-top:40px}.cta-in{padding:24px 20px}.hero-actions .btn{flex:1}.admin-main{padding-top:20px}.panel{padding:16px}}
 </style></head>
 <body>
 <header class="bar"><a class="brand" href="#"><span class="logo">V</span><span>Vikaa <em>Core</em></span></a>
-<nav><span id="user-label" class="muted"></span><button id="login-btn" class="btn btn-dark">Continue with Google</button><button id="logout-btn" class="btn btn-ghost" hidden>Logout</button></nav></header>
+<nav><span id="user-label" class="muted"></span><button id="login-btn" class="btn btn-google"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>Continue with Google</button><button id="logout-btn" class="btn btn-ghost" hidden>Logout</button></nav></header>
+<div id="auth-msg" class="authmsg" role="alert" hidden></div>
 <main>
 <section class="hero"><div class="hero-in">
-<div><h1>We build software for local businesses.</h1>
+<div><span class="eyebrow">Software Demo Gallery</span><h1>We build software for local businesses.</h1>
 <p>Billing, stock, school, clinic and shop management software. Open any demo below to see how it works.</p>
 <div class="hero-actions"><a href="#gallery" class="btn btn-primary">View demos</a><a href="#contact" class="btn btn-light">Contact</a></div></div>
 </div></section>
+<div class="steps"><div class="step"><b>Sign in with Google</b><span>Ek tap mein Gmail se login.</span></div><div class="step"><b>Save your details</b><span>Naam aur mobile number ek baar.</span></div><div class="step"><b>Open any demo</b><span>Live software khud chala kar dekhein.</span></div></div>
 <section id="gallery" class="section wrap">
 <div class="section-head"><div><h2>Demos</h2><p>Sign in with Google and save your name and mobile number to open a demo.</p></div><div class="search-wrap"><input id="search" type="search" placeholder="Search software..." aria-label="Search software"></div></div>
 <div class="profile-strip" id="profile-strip" hidden><div><b id="welcome-name">Welcome</b><span>Your details</span></div><div class="profile-mobile"><input id="my-name" maxlength="120" placeholder="Your name" aria-label="Your name"><input id="my-mobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" aria-label="Mobile number"><button id="save-mobile" class="btn btn-dark">Save</button></div></div>
@@ -163,7 +179,7 @@ footer{padding-bottom:90px}
 <div id="toast" class="toast" role="status"></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, collection, getDocs, query, where, addDoc, serverTimestamp, increment, updateDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 // ====== APNI CONTACT DETAILS YAHAN LIKHEIN ======
@@ -192,21 +208,49 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
+// WhatsApp/Facebook/Instagram ke in-app browser mein Google login block hota hai (disallowed_useragent)
+const inApp = /FBAN|FBAV|Instagram|Snapchat|MicroMessenger|WhatsApp|; wv\)/i.test(navigator.userAgent);
+
+function showAuth(msg, withActions) {
+  const b = document.getElementById("auth-msg"); if (!b) return;
+  b.innerHTML = `<div><b>Google login nahi ho paya</b><span>${esc(msg)}</span></div>` +
+    (withActions ? `<div class="am-act"><button class="btn btn-dark" id="am-copy" type="button">Link copy karein</button><a class="btn btn-light" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">Chrome mein kholein</a></div>` : "") +
+    `<button class="am-x" type="button" aria-label="Close">×</button>`;
+  b.hidden = false;
+  b.querySelector(".am-x").onclick = () => { b.hidden = true; };
+  const c = b.querySelector("#am-copy");
+  if (c) c.onclick = () => navigator.clipboard?.writeText(location.href).then(() => toast("Link copy ho gaya. Chrome mein paste karein."));
+}
+getRedirectResult(auth).catch(e => showAuth(friendly(e) + " [" + (e.code || "error") + "]"));
 
 async function login() {
+  if (inApp) { showAuth("Ye in-app browser hai (WhatsApp/Facebook/Instagram). Google yahan login block karta hai. Link ko Chrome ya Safari mein kholein.", true); return; }
   try {
     await signInWithPopup(auth, provider);
+    const b = document.getElementById("auth-msg"); if (b) b.hidden = true;
   } catch (e) {
-    // In-app browser (WhatsApp/Facebook) ya popup block: redirect se try karein
-    if (["auth/popup-blocked", "auth/operation-not-supported-in-this-environment"].includes(e.code)) return signInWithRedirect(auth, provider);
     if (["auth/popup-closed-by-user", "auth/cancelled-popup-request"].includes(e.code)) return;
-    throw e;
+    if (["auth/popup-blocked", "auth/operation-not-supported-in-this-environment"].includes(e.code)) {
+      try { return await signInWithRedirect(auth, provider); } catch (e2) { e = e2; }
+    }
+    showAuth(friendly(e) + " [" + (e.code || "error") + "]");
   }
 }
 const logout = () => signOut(auth);
 
+const AUTH_ERR = {
+  "auth/unauthorized-domain": "Firebase Console > Authentication > Settings > Authorized domains mein apni site ka domain (USERNAME.github.io) add karein.",
+  "auth/operation-not-allowed": "Firebase Console > Authentication > Sign-in method mein Google provider ON karein (support email chunkar Save).",
+  "auth/popup-blocked": "Browser ne popup block kar diya. Popup allow karke dobara try karein.",
+  "auth/network-request-failed": "Internet connection check karein aur dobara try karein.",
+  "auth/web-storage-unsupported": "Browser cookies/storage band hai. Cookies ON karein ya private mode band karein.",
+  "auth/internal-error": "Firebase auth error. Apna API key aur authorized domain check karein.",
+  "auth/invalid-api-key": "Firebase apiKey galat hai. firebaseConfig dobara copy karein.",
+  "auth/too-many-requests": "Bahut zyada try ho gaye. Thodi der baad dobara try karein."
+};
 function friendly(e) {
-  if (e?.code === "auth/unauthorized-domain") return "Firebase > Authentication > Settings > Authorized domains mein apni github.io site add karein.";
+  if (AUTH_ERR[e?.code]) return AUTH_ERR[e.code];
   if (e?.code === "permission-denied") return "Permission denied. Firestore rules aur admin email check karein.";
   return e?.message || "Kuch galat hua.";
 }

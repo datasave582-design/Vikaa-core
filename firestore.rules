@@ -4,7 +4,7 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function isAdmin() {
       return signedIn()
-        && request.auth.token.email.lower() == "rishabhsisodiya86@gmail.com"
+        && request.auth.token.email == "PUT_ADMIN_GMAIL_HERE"
         && request.auth.token.email_verified == true;
     }
 
