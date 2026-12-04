@@ -167,6 +167,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 .foot small{display:block;color:#ffc933;font-weight:700;letter-spacing:.06em;font-size:12px}.foot b{display:block;font-size:clamp(24px,5vw,34px);font-weight:900;line-height:1.1}
 .foot span{color:#c9d3ee;font-size:14px}.foot a{color:#9fb4e8;font-size:13px}
 .steps{margin-top:30px}
+
+.demo-disclaimer{max-width:1160px;margin:18px auto;padding:16px 18px;border:1px solid #f2c66d;border-left:5px solid #e49a18;border-radius:12px;background:#fff8e8;color:#553b12;display:grid;gap:5px;font-size:14px;line-height:1.55}.demo-disclaimer b{font-weight:800}.demo-disclaimer span{color:#684d25}
 </style></head>
 <body>
 <header class="bar"><a class="brand" href="#"><span class="logo">V</span><span>Vikaa <em>Core</em></span></a>
@@ -188,6 +190,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 <div class="svc-grid"><div class="svc"><b>Digital Marketing</b><span>SEO • Blog • Social Media</span></div><div class="svc"><b>Logo &amp; Branding</b><span>Logo • Visiting card • Poster</span></div><div class="svc"><b>Medical Store Software</b><span>Billing • Medicine stock • Expiry record</span></div><div class="svc"><b>Cosmetic / Garment / General Shop</b><span>Billing • Stock • Customer record</span></div><div class="svc"><b>Online + Offline Software</b><span>Internet ke saath aur bina, dono</span></div><div class="svc"><b>Custom Software / Mobile App</b><span>Aapki requirement ke hisab se</span></div></div></section>
 <div class="support"><b>2 Mahine Customer Support</b><span>Har package ke saath</span></div>
 <div class="steps"><div class="step"><b>Sign in with Google</b><span>Ek tap mein Gmail se login.</span></div><div class="step"><b>Save your details</b><span>Naam aur mobile number ek baar.</span></div><div class="step"><b>Open any demo</b><span>Live software khud chala kar dekhein.</span></div></div>
+<div class="demo-disclaimer" role="note"><b>⚠️ यह केवल DEMO / PREVIEW है</b><span>इसमें कुछ फीचर्स, डिजाइन, डेटा या सेटिंग्स सीमित अथवा उदाहरण के लिए हो सकते हैं। Demo में कोई कमी दिखने का मतलब यह नहीं है कि आपके फाइनल सॉफ्टवेयर में भी कमी होगी। आपका असली प्रोडक्ट आपकी जरूरत और तय की गई सुविधाओं के अनुसार अलग से तैयार, कॉन्फ़िगर और टेस्ट किया जाएगा। डिलीवरी के समय आपको पूरा <b>READY TO USE</b> प्रोडक्ट दिया जाएगा।</span></div>
 <section id="gallery" class="section wrap">
 <div class="section-head"><div><h2>Demos</h2><p>Sign in with Google and save your name and mobile number to open a demo.</p></div><div class="search-wrap"><input id="search" type="search" placeholder="Search software..." aria-label="Search software"></div></div>
 <div class="profile-strip" id="profile-strip" hidden><div><b id="welcome-name">Welcome</b><span>Your details</span></div><div class="profile-mobile"><input id="my-name" maxlength="120" placeholder="Your name" aria-label="Your name"><input id="my-mobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" aria-label="Mobile number"><button id="save-mobile" class="btn btn-dark">Save</button></div></div>
@@ -391,9 +394,22 @@ async function loadCatalog() {
       getDocs(query(collection(db, "software"), where("active", "==", true))),
       getDocs(collection(db, "categories"))
     ]);
-    allSoftware = ss.docs.map(d => ({ id: d.id, ...d.data() }))
+    const builtInDemos = [
+      {id:"builtin-medical",name:"MediCare Medical Store",category:"Medical Store",description:"Medicine stock, batch and expiry tracking, billing and staff settings.",demoUrl:"demos/MediCare-Medical-Store.html",builtin:true,featured:true},
+      {id:"builtin-cosmetic",name:"GlamStore Cosmetic Shop",category:"Cosmetic Shop",description:"Product inventory, brand/category, billing, sales and employee permissions.",demoUrl:"demos/GlamStore-Cosmetic-Shop.html",builtin:true,featured:true},
+      {id:"builtin-bakery",name:"Bakery Manager",category:"Bakery",description:"Bakery product and order management demo.",demoUrl:"demos/bakery-demo.html",builtin:true},
+      {id:"builtin-cloth",name:"Cloth Shop Manager",category:"Cloth Shop",description:"Clothing items, sizes, colours and billing demo.",demoUrl:"demos/cloth-demo.html",builtin:true},
+      {id:"builtin-school",name:"School Management",category:"School",description:"Student records, fees and attendance demo.",demoUrl:"demos/school-demo.html",builtin:true},
+      {id:"builtin-clinic",name:"Clinic Manager",category:"Clinic",description:"Patient records, appointments and fee entries demo.",demoUrl:"demos/clinic-demo.html",builtin:true},
+      {id:"builtin-hardware",name:"Hardware Store Manager",category:"Hardware Store",description:"Hardware stock, supplier and customer credit demo.",demoUrl:"demos/hardware-demo.html",builtin:true},
+      {id:"builtin-shoe",name:"Shoe Shop Manager",category:"Shoe Shop",description:"Footwear inventory and size-wise stock demo.",demoUrl:"demos/shoe-demo.html",builtin:true},
+      {id:"builtin-mobile",name:"Mobile Shop Manager",category:"Mobile Shop",description:"Device stock, IMEI details and repair job demo.",demoUrl:"demos/mobile-demo.html",builtin:true},
+      {id:"builtin-custom",name:"Custom Business Manager",category:"Custom Software",description:"Flexible records, billing and reports demo.",demoUrl:"demos/custom-demo.html",builtin:true}
+    ];
+    allSoftware = [...builtInDemos, ...ss.docs.map(d => ({ id: d.id, ...d.data() }))]
       .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (a.sortOrder || 0) - (b.sortOrder || 0));
-    renderCategories(cs.docs.map(d => ({ id: d.id, ...d.data() })));
+    const allCats = [...cs.docs.map(d => ({ id: d.id, ...d.data() })), ...builtInDemos.map(x=>({name:x.category}))];
+    renderCategories([...new Map(allCats.map(c=>[c.name,c])).values()]);
     renderSoftware();
   } catch (e) {
     $("software-grid").innerHTML = '<div class="empty-state">Demos could not be loaded. (' + esc(friendly(e)) + ')</div>';
@@ -429,8 +445,10 @@ function openDemo(item) {
   if (!currentUser) { toast("Please sign in with Google first."); login().catch(e => toast(friendly(e))); return; }
   if (!customer?.mobile) { $("profile-strip").scrollIntoView({ behavior: "smooth", block: "center" }); $("my-mobile").focus(); toast("Please save your name and mobile number first."); return; }
   window.open(item.demoUrl, "_blank", "noopener");
-  addDoc(collection(db, "demoClicks"), { uid: currentUser.uid, name: currentUser.displayName || "", mobile: customer.mobile, softwareId: item.id, softwareName: item.name, createdAt: serverTimestamp() }).catch(console.warn);
-  updateDoc(doc(db, "software", item.id), { clickCount: increment(1) }).catch(console.warn);
+  if (!item.builtin) {
+    addDoc(collection(db, "demoClicks"), { uid: currentUser.uid, name: currentUser.displayName || "", mobile: customer.mobile, softwareId: item.id, softwareName: item.name, createdAt: serverTimestamp() }).catch(console.warn);
+    updateDoc(doc(db, "software", item.id), { clickCount: increment(1) }).catch(console.warn);
+  }
 }
 $("search").addEventListener("input", renderSoftware);
 loadCatalog();

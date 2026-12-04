@@ -30,3 +30,7 @@ Settings > Pages > Deploy from a branch > main > /root.
 - Authorized domains mein USERNAME.github.io (aur custom domain) add karein.
 - WhatsApp/Instagram ke andar site na kholein: Chrome ya Safari mein kholein (site khud Chrome ka button dikhati hai).
 - Login fail hone par laal box mein error code dikhta hai, wahi bhej dein.
+
+
+## Important: Demo / Preview only
+Website par dikhaye gaye sabhi software pages sirf DEMO / PREVIEW ke liye hain. Inmein kuch features, design, sample data, integrations ya settings limited ho sakti hain. Demo mein dikhne wali kami ko final product ki kami na samjhein. Har customer ka final software uski requirements aur agreed features ke hisab se alag se develop/configure aur test kiya jayega. Delivery ke samay complete READY TO USE product diya jayega. Final features, timeline aur scope development se pehle customer ke saath confirm honge.
