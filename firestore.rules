@@ -18,6 +18,11 @@ service cloud.firestore {
             && request.resource.data.clickCount == resource.data.get('clickCount', 0) + 1);
     }
 
+    match /demoThumbnails/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
     match /categories/{id} {
       allow read: if true;
       allow create, update, delete: if isAdmin();

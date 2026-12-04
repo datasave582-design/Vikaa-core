@@ -167,6 +167,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 </form></section>
 <section class="panel"><div class="panel-title"><div><h2>Manage categories</h2></div></div><form id="category-form" class="inline-form"><input id="category-name" required maxlength="60" placeholder="New category name"><button class="btn btn-dark">Add</button></form><div id="category-admin-list" class="category-admin-list"></div></section>
 </div>
+<section class="panel"><div class="panel-title"><div><h2>Home page demo thumbnails</h2><p>Yahan se home page par dikhne wale fixed demo cards ki image badlein. Customer ko sirf thumbnail dikhega; koi extra login nahi.</p></div></div><div id="builtin-thumb-list" class="form-grid"></div></section>
 <section class="panel table-panel"><div class="panel-title"><div><h2>Software demos</h2></div><input id="admin-search" type="search" placeholder="Search demos"></div><div class="table-scroll"><table><thead><tr><th>Software</th><th>Category</th><th>Clicks</th><th>Status</th><th>Actions</th></tr></thead><tbody id="software-table"><tr><td colspan="5">Loading...</td></tr></tbody></table></div></section>
 <section class="panel table-panel"><div class="panel-title"><div><h2>Enquiries</h2><p>Messages sent from the contact form.</p></div></div><div class="table-scroll"><table><thead><tr><th>Name</th><th>Mobile</th><th>Email</th><th>Message</th><th>Time</th></tr></thead><tbody id="enquiry-table"><tr><td colspan="5">Loading...</td></tr></tbody></table></div></section><section class="panel table-panel"><div class="panel-title"><div><h2>Google login customers</h2><p>Name and self-entered mobile number only.</p></div><input id="customer-search" type="search" placeholder="Search name or mobile"></div><div class="table-scroll"><table><thead><tr><th>Name</th><th>Mobile number</th><th>Google email</th><th>Joined</th></tr></thead><tbody id="customer-table"><tr><td colspan="4">Loading...</td></tr></tbody></table></div></section>
 <section class="panel table-panel"><div class="panel-title"><div><h2>Recent demo activity</h2></div></div><div class="table-scroll"><table><thead><tr><th>Software</th><th>Customer</th><th>Mobile</th><th>Time</th></tr></thead><tbody id="click-table"><tr><td colspan="4">Loading...</td></tr></tbody></table></div></section>
@@ -191,7 +192,7 @@ catch (e) {
   if (b) { b.innerHTML = "<div><b>Site load nahi hui</b><span>" + e.message + " Page refresh karein.</span></div>"; b.hidden = false; }
   throw e;
 }
-const { initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, getFirestore, doc, addDoc, updateDoc, deleteDoc, writeBatch, collection, getDocs, serverTimestamp, query, orderBy, limit, getCountFromServer } = SDK;
+const { initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, getFirestore, doc, addDoc, setDoc, updateDoc, deleteDoc, writeBatch, collection, getDocs, serverTimestamp, query, orderBy, limit, getCountFromServer } = SDK;
 
 const firebaseConfig = {
   apiKey: "AIzaSyBY6MlDc_Im52L66ZpRfyPToLzYZPd2YbI",
@@ -316,7 +317,7 @@ async function refresh() {
     $("stat-visits").textContent = visits;
     $("stat-clicks").textContent = clicks;
     $("stat-top").textContent = top && top.clickCount ? `${top.name} (${top.clickCount})` : "—";
-    renderSoftware(); renderCategories(); renderCustomers(); renderClicks(cl.docs.map(d => d.data())); renderEnquiries(enq.docs.map(d => d.data())); fillCategorySelect();
+    renderSoftware(); renderCategories(); renderCustomers(); renderClicks(cl.docs.map(d => d.data())); renderEnquiries(enq.docs.map(d => d.data())); fillCategorySelect(); await renderBuiltinThumbs();
   } catch (e) { toast("Firebase error: " + friendly(e)); }
 }
 
@@ -372,6 +373,33 @@ function renderCustomers() {
 function renderClicks(rows) {
   $("click-table").innerHTML = rows.map(x => `<tr><td>${esc(x.softwareName || "")}</td><td>${esc(x.name || "")}</td><td>${esc(x.mobile || "")}</td><td>${date(x.createdAt)}</td></tr>`).join("")
     || '<tr><td colspan="4">Abhi koi demo click nahi.</td></tr>';
+}
+
+const BUILTIN_THUMBS = [
+  ["builtin-medical", "Medical Store", "💊"], ["builtin-cosmetic", "Cosmetic Shop", "💄"],
+  ["builtin-bakery", "Bakery", "🎂"], ["builtin-cloth", "Cloth Shop", "👕"],
+  ["builtin-school", "School", "🏫"], ["builtin-clinic", "Clinic", "🩺"],
+  ["builtin-hardware", "Hardware Store", "🛠️"], ["builtin-shoe", "Shoe Shop", "👟"],
+  ["builtin-mobile", "Mobile Shop", "📱"], ["builtin-custom", "Custom Software", "💻"]
+];
+async function renderBuiltinThumbs() {
+  const box = $("builtin-thumb-list"); if (!box) return;
+  let saved = {};
+  try { const snap = await getDocs(collection(db, "demoThumbnails")); snap.docs.forEach(d => saved[d.id] = d.data().imageUrl || ""); }
+  catch (e) { box.innerHTML = `<p class="muted">Thumbnail settings load nahi hue: ${esc(friendly(e))}</p>`; return; }
+  box.innerHTML = BUILTIN_THUMBS.map(([id,name,icon]) => `<div class="panel" style="margin:0;padding:14px"><b>${icon} ${name}</b><div style="display:flex;gap:10px;align-items:center;margin:10px 0"><div style="width:112px;height:70px;border-radius:8px;overflow:hidden;background:#edf1fb;display:grid;place-items:center;flex:none">${saved[id] ? `<img src="${esc(saved[id])}" style="width:100%;height:100%;object-fit:cover">` : `<span style="font-size:30px">${icon}</span>`}</div><input type="file" accept="image/png,image/jpeg,image/webp" data-thumb-file="${id}" aria-label="${name} thumbnail"></div><button class="btn btn-primary" type="button" data-thumb-save="${id}">Save image</button><button class="btn btn-light" type="button" data-thumb-remove="${id}">Remove</button></div>`).join("");
+  box.querySelectorAll("[data-thumb-save]").forEach(btn => btn.onclick = async () => {
+    const id = btn.dataset.thumbSave, input = box.querySelector(`[data-thumb-file="${id}"]`), file = input.files[0];
+    if (!file) { toast("Pehle image select karein."); return; }
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 10*1024*1024) { toast("10 MB se chhoti JPG, PNG ya WEBP image chunein."); return; }
+    btn.disabled = true;
+    try { const imageUrl = await toThumb(file); await setDoc(doc(db,"demoThumbnails",id), {imageUrl, updatedAt:serverTimestamp()}); await renderBuiltinThumbs(); toast("Home page thumbnail update ho gaya."); }
+    catch(e) { toast(friendly(e)); } finally { btn.disabled = false; }
+  });
+  box.querySelectorAll("[data-thumb-remove]").forEach(btn => btn.onclick = async () => {
+    try { await deleteDoc(doc(db,"demoThumbnails",btn.dataset.thumbRemove)); await renderBuiltinThumbs(); toast("Default thumbnail wapas lag gaya."); }
+    catch(e) { toast(friendly(e)); }
+  });
 }
 
 function editSoftware(id) {

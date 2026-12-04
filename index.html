@@ -390,23 +390,25 @@ onAuthStateChanged(auth, async user => {
 // ---- Catalogue ----
 async function loadCatalog() {
   try {
-    const [ss, cs] = await Promise.all([
+    const [ss, cs, ts] = await Promise.all([
       getDocs(query(collection(db, "software"), where("active", "==", true))),
-      getDocs(collection(db, "categories"))
+      getDocs(collection(db, "categories")),
+      getDocs(collection(db, "demoThumbnails"))
     ]);
+    const thumbMap = Object.fromEntries(ts.docs.map(d => [d.id, d.data().imageUrl || ""]));
     const builtInDemos = [
-      {id:"builtin-medical",name:"MediCare Medical Store",category:"Medical Store",description:"Medicine stock, batch and expiry tracking, billing and staff settings.",demoUrl:"demos/MediCare-Medical-Store.html",builtin:true,featured:true},
-      {id:"builtin-cosmetic",name:"GlamStore Cosmetic Shop",category:"Cosmetic Shop",description:"Product inventory, brand/category, billing, sales and employee permissions.",demoUrl:"demos/GlamStore-Cosmetic-Shop.html",builtin:true,featured:true},
-      {id:"builtin-bakery",name:"Bakery Manager",category:"Bakery",description:"Bakery product and order management demo.",demoUrl:"demos/bakery-demo.html",builtin:true},
-      {id:"builtin-cloth",name:"Cloth Shop Manager",category:"Cloth Shop",description:"Clothing items, sizes, colours and billing demo.",demoUrl:"demos/cloth-demo.html",builtin:true},
-      {id:"builtin-school",name:"School Management",category:"School",description:"Student records, fees and attendance demo.",demoUrl:"demos/school-demo.html",builtin:true},
-      {id:"builtin-clinic",name:"Clinic Manager",category:"Clinic",description:"Patient records, appointments and fee entries demo.",demoUrl:"demos/clinic-demo.html",builtin:true},
-      {id:"builtin-hardware",name:"Hardware Store Manager",category:"Hardware Store",description:"Hardware stock, supplier and customer credit demo.",demoUrl:"demos/hardware-demo.html",builtin:true},
-      {id:"builtin-shoe",name:"Shoe Shop Manager",category:"Shoe Shop",description:"Footwear inventory and size-wise stock demo.",demoUrl:"demos/shoe-demo.html",builtin:true},
-      {id:"builtin-mobile",name:"Mobile Shop Manager",category:"Mobile Shop",description:"Device stock, IMEI details and repair job demo.",demoUrl:"demos/mobile-demo.html",builtin:true},
-      {id:"builtin-custom",name:"Custom Business Manager",category:"Custom Software",description:"Flexible records, billing and reports demo.",demoUrl:"demos/custom-demo.html",builtin:true}
+      {id:"builtin-medical",name:"MediCare Medical Store",category:"Medical Store",description:"Medicine stock, batch and expiry tracking, billing and staff settings.",demoUrl:"demos/MediCare-Medical-Store.html",builtin:true,featured:true,icon:"💊"},
+      {id:"builtin-cosmetic",name:"GlamStore Cosmetic Shop",category:"Cosmetic Shop",description:"Product inventory, brand/category, billing, sales and employee permissions.",demoUrl:"demos/GlamStore-Cosmetic-Shop.html",builtin:true,featured:true,icon:"💄"},
+      {id:"builtin-bakery",name:"Bakery Manager",category:"Bakery",description:"Bakery product and order management demo.",demoUrl:"demos/bakery-demo.html",builtin:true,icon:"🎂"},
+      {id:"builtin-cloth",name:"Cloth Shop Manager",category:"Cloth Shop",description:"Clothing items, sizes, colours and billing demo.",demoUrl:"demos/cloth-demo.html",builtin:true,icon:"👕"},
+      {id:"builtin-school",name:"School Management",category:"School",description:"Student records, fees and attendance demo.",demoUrl:"demos/school-demo.html",builtin:true,icon:"🏫"},
+      {id:"builtin-clinic",name:"Clinic Manager",category:"Clinic",description:"Patient records, appointments and fee entries demo.",demoUrl:"demos/clinic-demo.html",builtin:true,icon:"🩺"},
+      {id:"builtin-hardware",name:"Hardware Store Manager",category:"Hardware Store",description:"Hardware stock, supplier and customer credit demo.",demoUrl:"demos/hardware-demo.html",builtin:true,icon:"🛠️"},
+      {id:"builtin-shoe",name:"Shoe Shop Manager",category:"Shoe Shop",description:"Footwear inventory and size-wise stock demo.",demoUrl:"demos/shoe-demo.html",builtin:true,icon:"👟"},
+      {id:"builtin-mobile",name:"Mobile Shop Manager",category:"Mobile Shop",description:"Device stock, IMEI details and repair job demo.",demoUrl:"demos/mobile-demo.html",builtin:true,icon:"📱"},
+      {id:"builtin-custom",name:"Custom Business Manager",category:"Custom Software",description:"Flexible records, billing and reports demo.",demoUrl:"demos/custom-demo.html",builtin:true,icon:"💻"}
     ];
-    allSoftware = [...builtInDemos, ...ss.docs.map(d => ({ id: d.id, ...d.data() }))]
+    allSoftware = [...builtInDemos.map(x => ({...x, imageUrl: thumbMap[x.id] || ""})), ...ss.docs.map(d => ({ id: d.id, ...d.data() }))]
       .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (a.sortOrder || 0) - (b.sortOrder || 0));
     const allCats = [...cs.docs.map(d => ({ id: d.id, ...d.data() })), ...builtInDemos.map(x=>({name:x.category}))];
     renderCategories([...new Map(allCats.map(c=>[c.name,c])).values()]);
@@ -433,7 +435,7 @@ function renderSoftware() {
   if (!items.length) { grid.innerHTML = '<div class="empty-state">No demos found.</div>'; return; }
   items.forEach(x => {
     const card = document.createElement("article"); card.className = "software-card";
-    const image = x.imageUrl ? `<img src="${esc(x.imageUrl)}" alt="" loading="lazy">` : '<div class="thumb-placeholder"><span>V</span></div>';
+    const image = x.imageUrl ? `<img src="${esc(x.imageUrl)}" alt="${esc(x.category || x.name)} thumbnail" loading="lazy">` : `<div class="thumb-placeholder"><span>${esc(x.icon || (x.name || "V").slice(0,1))}</span></div>`;
     card.innerHTML = `<div class="card-image">${image}${x.featured ? '<span class="featured-tag">FEATURED</span>' : ""}</div><div class="card-content"><span class="card-category">${esc(x.category || "Software")}</span><h3>${esc(x.name)}</h3><p>${esc(x.description || "Open the demo to explore this software.")}</p><button class="btn btn-dark demo-btn">Open demo ↗</button></div>`;
     card.querySelector("button").onclick = () => openDemo(x);
     grid.append(card);

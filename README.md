@@ -34,3 +34,10 @@ Settings > Pages > Deploy from a branch > main > /root.
 
 ## Important: Demo / Preview only
 Website par dikhaye gaye sabhi software pages sirf DEMO / PREVIEW ke liye hain. Inmein kuch features, design, sample data, integrations ya settings limited ho sakti hain. Demo mein dikhne wali kami ko final product ki kami na samjhein. Har customer ka final software uski requirements aur agreed features ke hisab se alag se develop/configure aur test kiya jayega. Delivery ke samay complete READY TO USE product diya jayega. Final features, timeline aur scope development se pehle customer ke saath confirm honge.
+
+## 5. Home page demo thumbnails (Admin)
+- Admin dashboard mein `Home page demo thumbnails` section kholein.
+- Har built-in demo (Medical, Cosmetic, Bakery, Cloth, School, Clinic, Hardware, Shoe, Mobile, Custom) ke saamne image select karke `Save image` dabayein.
+- Image home page ke usi demo card par sab visitors ko dikhegi. `Remove` se default icon thumbnail wapas aa jayega.
+- Is feature ke liye updated `firestore.rules` ko Firebase Console > Firestore Database > Rules mein paste karke Publish karna zaroori hai. Rules mein `demoThumbnails` collection ka public read aur admin-only write rule shamil hai.
+- Image JPG/PNG/WEBP ho sakti hai; admin page use automatically compress karke save karta hai. Firebase Firestore document size limit ka dhyan rakhte hue image chhoti ki jaati hai.
