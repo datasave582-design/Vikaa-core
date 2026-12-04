@@ -44,3 +44,11 @@ Website par dikhaye gaye sabhi software pages sirf DEMO / PREVIEW ke liye hain. 
 
 
 Demo sample-data protection: Preloaded sample records cannot be deleted or reset from the demo UI. Users can edit records and add new entries. Demo changes are stored in that visitor's own browser using localStorage and do not change other visitors' data or the delivered product. Clearing browser/site data may still erase that browser's local demo changes.
+
+
+## 6. Professional sector demos (updated)
+- School: `demos/school-demo.html` — dashboard, student admission, fee collection, attendance register, printable student ID card, demo role switch (Admin / Teacher / Accountant), and reports.
+- Clinic: `demos/clinic-demo.html` — patient register, appointment slots, token ticket generation, queue status, consultation timer, billing, clinic setup, and reports.
+- Clinic root shortcut: `clinic-demo.html`.
+- Clothing, shoes, hardware, bakery, mobile and custom demos retain their existing workflows and now have separate sector color identities.
+- All demo changes use browser localStorage. Demo role switching is not production authentication. Before real customer deployment, configure Firebase Auth, role permissions, database rules, privacy, backups and test each workflow.
