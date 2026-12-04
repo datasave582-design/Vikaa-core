@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>Vikaa Core | Software Demo Gallery</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-icon">V</span><span>Vikaa <b>Core</b><small>SOFTWARE DEMO GALLERY</small></span></a>
+<nav><span id="user-label" class="muted"></span><button id="login-btn" class="btn btn-light">Continue with Google</button><button id="logout-btn" class="btn btn-ghost" hidden>Logout</button><a id="admin-link" class="btn btn-primary" href="admin.html" hidden>Admin Panel</a></nav></header>
+<main>
+<section class="hero"><div class="hero-copy"><span class="eyebrow">APNA BUSINESS • SMART SOFTWARE</span><h1>Find the right software<br><em>for your business.</em></h1><p>Explore live demos of practical business software. Sign in with Google to open demos and save your visit.</p><div class="hero-actions"><a href="#gallery" class="btn btn-primary">Explore demos <span>↘</span></a><span class="trust">Simple • Useful • Ready to explore</span></div></div><div class="hero-art"><div class="art-window"><div class="art-dots"><i></i><i></i><i></i></div><div class="art-line wide"></div><div class="art-cards"><i></i><i></i><i></i></div><div class="art-line"></div><div class="art-line short"></div><div class="art-chart"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div><div class="art-bubble">Vikaa Core <span>↗</span></div></div></section>
+<section class="profile-strip" id="profile-strip" hidden><div><b id="welcome-name">Welcome</b><span>You're signed in. Choose a demo below.</span></div><div class="profile-mobile"><label for="my-mobile">Your mobile number</label><input id="my-mobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"><button id="save-mobile" class="btn btn-dark">Save number</button></div></section>
+<section id="gallery" class="section"><div class="section-head"><div><span class="eyebrow">OUR COLLECTION</span><h2>Explore software demos</h2><p>Choose a category or search for a solution.</p></div><div class="search-wrap"><input id="search" type="search" placeholder="Search software..."></div></div>
+<div id="category-list" class="chips"><button class="chip active" data-category="all">All software</button></div>
+<div id="software-grid" class="software-grid"><div class="empty-state">Loading software demos...</div></div>
+</section>
+<section class="bottom-cta"><div><span class="eyebrow">HAVE A REQUIREMENT?</span><h2>Need a software for your business?</h2><p>Explore the demos and get in touch with the Vikaa team.</p></div><a id="contact-link" class="btn btn-primary" href="https://wa.me/" target="_blank" rel="noopener">Contact us ↗</a></section>
+</main>
+<footer><span>© <span id="year"></span> Vikaa Core</span><span>Built for smarter local businesses.</span></footer>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="assets/app.js"></script>
+</body></html>

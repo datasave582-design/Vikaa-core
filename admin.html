@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vikaa Core Admin</title><link rel="stylesheet" href="assets/style.css"></head>
+<body class="admin-body">
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-icon">V</span><span>Vikaa <b>Core</b><small>ADMIN CONTROL PANEL</small></span></a><nav><span id="admin-user" class="muted"></span><a class="btn btn-ghost" href="index.html">View website</a><button id="admin-login" class="btn btn-primary">Sign in with Google</button><button id="admin-logout" class="btn btn-light" hidden>Logout</button></nav></header>
+<main class="admin-main"><div class="admin-heading"><div><span class="eyebrow">CONTROL CENTER</span><h1>Admin dashboard</h1><p>Manage demos, categories and customer activity.</p></div><span class="admin-status">Admin access</span></div>
+<div id="admin-denied" class="notice" hidden>Admin access is not enabled for this Google account. Check ADMIN_EMAIL in assets/config.js and Firebase security rules.</div>
+<div id="admin-content" hidden>
+<div class="stats-grid"><article class="stat"><span>Unique visitors (devices)</span><strong id="stat-visitors">0</strong></article><article class="stat"><span>Page visits</span><strong id="stat-visits">0</strong></article><article class="stat"><span>Registered customers</span><strong id="stat-customers">0</strong></article><article class="stat"><span>Demo clicks</span><strong id="stat-clicks">0</strong></article><article class="stat"><span>Total software</span><strong id="stat-software">0</strong></article><article class="stat"><span>Sabse zyada dekha gaya</span><strong id="stat-top" class="sm">—</strong></article></div>
+<div class="admin-grid">
+<section class="panel"><div class="panel-title"><div><span class="eyebrow">CATALOGUE</span><h2 id="form-title">Software demo add karein</h2></div></div>
+<form id="software-form" class="form-grid">
+<input type="hidden" id="software-id">
+<label class="full">Software name<input id="software-name" required maxlength="100" placeholder="e.g. Bakery POS Software"></label>
+<label class="full">Short description<textarea id="software-description" required maxlength="400" rows="3" placeholder="What does this software do?"></textarea></label>
+<label>Category<select id="software-category" required></select></label>
+<label>Demo URL<input id="software-url" type="url" required placeholder="https://example.com/demo"></label>
+<label class="full">Thumbnail image<input id="software-image" type="file" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG ya WEBP. Image apne aap chhoti ho jayegi. Edit karte waqt khali chhodein to purani image rahegi.</small></label>
+<div class="check-row full"><label class="check"><input id="software-featured" type="checkbox"> Featured demo</label><label class="check"><input id="software-active" type="checkbox" checked> Active / visible</label></div>
+<div class="form-actions full"><button class="btn btn-primary" type="submit" id="save-software">Save software</button><button class="btn btn-light" type="button" id="reset-form">Clear form</button></div>
+</form></section>
+<section class="panel"><div class="panel-title"><div><span class="eyebrow">CATEGORIES</span><h2>Manage categories</h2></div></div><form id="category-form" class="inline-form"><input id="category-name" required maxlength="60" placeholder="New category name"><button class="btn btn-dark">Add</button></form><div id="category-admin-list" class="category-admin-list"></div></section>
+</div>
+<section class="panel table-panel"><div class="panel-title"><div><span class="eyebrow">YOUR CATALOGUE</span><h2>Software demos</h2></div><input id="admin-search" type="search" placeholder="Search demos"></div><div class="table-scroll"><table><thead><tr><th>Software</th><th>Category</th><th>Clicks</th><th>Status</th><th>Actions</th></tr></thead><tbody id="software-table"><tr><td colspan="5">Loading...</td></tr></tbody></table></div></section>
+<section class="panel table-panel"><div class="panel-title"><div><span class="eyebrow">CUSTOMERS</span><h2>Google login customers</h2><p>Name and self-entered mobile number only.</p></div><input id="customer-search" type="search" placeholder="Search name or mobile"></div><div class="table-scroll"><table><thead><tr><th>Name</th><th>Mobile number</th><th>Google email</th><th>Joined</th></tr></thead><tbody id="customer-table"><tr><td colspan="4">Loading...</td></tr></tbody></table></div></section>
+<section class="panel table-panel"><div class="panel-title"><div><span class="eyebrow">ANALYTICS</span><h2>Recent demo activity</h2></div></div><div class="table-scroll"><table><thead><tr><th>Software</th><th>Customer</th><th>Mobile</th><th>Time</th></tr></thead><tbody id="click-table"><tr><td colspan="4">Loading...</td></tr></tbody></table></div></section>
+</div></main><div id="toast" class="toast"></div><script type="module" src="assets/admin.js"></script></body></html>
