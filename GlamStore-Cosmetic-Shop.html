@@ -45,8 +45,11 @@ nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(-
 nav button{flex:0 0 130px;flex-direction:row;justify-content:center;gap:6px;font-size:14px}
 .ov{align-items:center}.md{border-radius:16px}}
 @media print{header,nav,main{display:none}.ov{position:static;background:none}.md{max-width:none}.noprint{display:none}}
+
+.demo-disclaimer{margin:12px auto;max-width:1200px;padding:13px 16px;border:1px solid #f2c66d;border-left:5px solid #e49a18;border-radius:11px;background:#fff8e8;color:#553b12;font:14px/1.55 system-ui,sans-serif;display:grid;gap:4px}.demo-disclaimer b{font-weight:800}
 </style></head><body>
 <header><span style="font-size:24px">💄</span><b id="sn">GlamStore</b><small id="who"></small><button class="btn sm" id="lo" onclick="logout()" style="display:none;background:rgba(255,255,255,.2)">Logout</button></header>
+<div class="demo-disclaimer" role="note"><b>⚠️ यह केवल DEMO / PREVIEW है</b><span>इसमें कुछ फीचर्स, डिजाइन, डेटा या सेटिंग्स सीमित अथवा उदाहरण के लिए हो सकते हैं। Demo में कोई कमी दिखने का मतलब यह नहीं है कि आपके फाइनल सॉफ्टवेयर में भी कमी होगी। आपका असली प्रोडक्ट आपकी जरूरत और तय की गई सुविधाओं के अनुसार अलग से तैयार, कॉन्फ़िगर और टेस्ट किया जाएगा। डिलीवरी के समय आपको पूरा <b>READY TO USE</b> प्रोडक्ट दिया जाएगा।</span></div>
 <nav id="nv"></nav><main id="m"></main><div id="ov"></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -56,9 +59,9 @@ const iso=d=>d.toISOString().slice(0,10);
 const T=iso(new Date());
 const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
 const dl=d=>Math.ceil((new Date(d)-new Date(T))/864e5);
-let db=null,view='dash',cart=[],clr=false;
+let db=null,view='dash',cart=[];
 try{const r=localStorage.getItem('glamstore1');if(r)db=JSON.parse(r)}catch(e){}
-if(!db){db={n:1000,sales:[],meds:[['Matte Lipstick Ruby','Lakme','Lipstick','LP101',700,24,6,450],['Kajal Smudge-proof','Maybelline','Eyes','KJ22',45,8,10,199],['Vitamin C Face Serum','Minimalist','Skincare','VC09',300,30,8,599],['Sunscreen SPF 50','Neutrogena','Skincare','SN77',20,15,10,699],['Compact Powder','Lakme','Face','CP5',-10,12,5,275],['Rose Water Toner','Himalaya','Skincare','RW3',500,40,10,185]].map((a,i)=>({id:i+1,name:a[0],brand:a[1],cat:a[2],batch:a[3],exp:addD(a[4]),qty:a[5],minq:a[6],mrp:a[7]}))}}
+if(!db){db={n:1000,sales:[],meds:[['Matte Lipstick Ruby','Lakme','Lipstick','LP101',700,24,6,450],['Kajal Smudge-proof','Maybelline','Eyes','KJ22',45,8,10,199],['Vitamin C Face Serum','Minimalist','Skincare','VC09',300,30,8,599],['Sunscreen SPF 50','Neutrogena','Skincare','SN77',20,15,10,699],['Compact Powder','Lakme','Face','CP5',-10,12,5,275],['Rose Water Toner','Himalaya','Skincare','RW3',500,40,10,185],["HD Foundation Beige", "FC03", "Face", "FND03", 120, 15, 5, 899], ["Nail Paint Cherry", "NP11", "Nails", "NP11", 100, 38, 8, 149], ["Body Mist Bloom", "BM20", "Fragrance", "BM20", 300, 22, 8, 449], ["Hair Serum 50ml", "HS50", "Hair", "HS50", 120, 14, 5, 379], ["Sheet Mask Rose", "SMR1", "Skincare", "SMR1", 100, 40, 10, 99], ["Mascara Black", "MC01", "Eyes", "MC01", 250, 19, 5, 329], ["Highlighter Gold", "HG02", "Face", "HG02", 200, 11, 4, 549], ["Aloe Face Wash", "AFW1", "Skincare", "AFW1", 180, 24, 8, 249], ["Makeup Brush Set", "MBS12", "Tools", "MBS12", 300, 12, 4, 699]].map((a,i)=>({id:i+1,name:a[0],brand:a[1],cat:a[2],batch:a[3],exp:addD(a[4]),qty:a[5],minq:a[6],mrp:a[7]}))}}
 const save=()=>{try{localStorage.setItem('glamstore1',JSON.stringify(db))}catch(e){}};
 const H=s=>{let h=5381;for(const c of 'mc'+s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
 db.shop=db.shop||{name:'GlamStore Cosmetic Shop',owner:'',phone:'',addr:'',gst:''};
@@ -93,7 +96,7 @@ function eb(d){const l=dl(d);return l<0?'<span class="bd r">Expired</span>':l<=6
 function vStock(){
  $('#m').innerHTML=`<h2>Stock / Inventory</h2><div class="bar"><input id="q" placeholder="Product, brand ya batch search karein…" oninput="drawStock()">${can('stock')?'<button class="btn" onclick="form()">+ Naya product</button>':''}</div>
  <div class="c tw"><table><thead><tr><th>Product</th><th>Brand</th><th>Category</th><th>Batch</th><th>Expiry</th><th>Qty</th><th>MRP</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
- <p class="mu">${me.role=='admin'?'<button class="btn o sm" id="cl" onclick="clearAll()">Saara data saaf karein</button> ':''}Data aapke is device me save hota hai.</p>`;
+ <p class="mu">Sample demo data delete nahi kiya ja sakta. Edit ya naye records sirf isi browser/device mein save honge.</p>`;
  drawStock();
 }
 function drawStock(){
@@ -101,11 +104,9 @@ function drawStock(){
  const L=db.meds.filter(x=>(x.name+x.brand+x.cat+x.batch).toLowerCase().includes(q));
  $('#tb').innerHTML=L.length?L.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.brand)}</td><td>${esc(x.cat)}</td><td>${esc(x.batch)}</td><td>${eb(x.exp)}</td>
  <td><span class="bd ${x.qty==0?'r':x.qty<=x.minq?'y':'g'}">${x.qty}</span></td><td>${inr(x.mrp)}</td>
- <td>${can('stock')?`<button class="btn o sm" onclick="form(${x.id})">Edit</button> <button class="btn d sm" onclick="del(${x.id})">${pend==x.id?'Pakka?':'Hatayein'}</button>`:''}</td></tr>`).join(''):'<tr><td colspan="8" class="em">Koi product nahi mila. “Naya product” se add karein.</td></tr>';
+ <td>${can('stock')?`<button class="btn o sm" onclick="form(${x.id})">Edit</button> `:''}</td></tr>`).join(''):'<tr><td colspan="8" class="em">Koi product nahi mila. “Naya product” se add karein.</td></tr>';
 }
-function clearAll(){const b=$('#cl');if(!clr){clr=true;b.textContent='Pakka? Dobara dabayein';return}clr=false;db.meds=[];db.sales=[];save();render()}
 let pend=null;
-function del(id){if(pend==id){db.meds=db.meds.filter(m=>m.id!=id);save();pend=null}else pend=id;drawStock()}
 function form(id){
  const x=db.meds.find(m=>m.id==id)||{name:'',brand:'',cat:'',batch:'',exp:addD(365),qty:0,minq:10,mrp:0};
  const f=(k,l,t='text')=>`<div><label>${l}</label><input id="f_${k}" type="${t}" value="${esc(x[k])}"></div>`;

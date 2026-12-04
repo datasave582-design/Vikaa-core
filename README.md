@@ -52,3 +52,11 @@ Demo sample-data protection: Preloaded sample records cannot be deleted or reset
 - Clinic root shortcut: `clinic-demo.html`.
 - Clothing, shoes, hardware, bakery, mobile and custom demos retain their existing workflows and now have separate sector color identities.
 - All demo changes use browser localStorage. Demo role switching is not production authentication. Before real customer deployment, configure Firebase Auth, role permissions, database rules, privacy, backups and test each workflow.
+
+## 7. Professional Demo Pack Update — December 2026
+
+Nine industry demos are included: Medical Pharmacy, Cosmetic Beauty Boutique, Bakery Counter, Clothing Fashion Boutique, Shoes Footwear Store, Hardware Trade Counter, Mobile Tech Store, School ERP and Clinic OPD. The general retail demos now include a larger fictional product catalogue (15 records), add/edit flows, billing entries, reports and a demo staff login. School and Clinic sample rosters have been expanded to 15 fictional records. Medical and Cosmetic include expanded medicine/product catalogues and their existing pharmacy / beauty-boutique workflows.
+
+Demo login for the general retail pages: `admin` / `demo123`. This is only a demonstration gate and is not secure production authentication. Medical and Cosmetic retain their own in-demo staff login workflows. School includes role preview; Clinic includes OPD/token workflow. Data remains browser-local. Do not use fictional demo records as real patient, student, or customer information.
+
+The nine demos are separate industry previews, but a final customer deployment still requires real authentication, server-side permissions, data protection, backup, GST/tax configuration and workflow testing. These previews are not a substitute for production security or regulatory compliance.
