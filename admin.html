@@ -173,9 +173,25 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 </div></main>
 <div id="toast" class="toast" role="status"></div>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, doc, addDoc, updateDoc, deleteDoc, writeBatch, collection, getDocs, serverTimestamp, query, orderBy, limit, getCountFromServer } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+// Firebase SDK: pehle naya version, na chale to purane versions try hote hain
+async function loadSDK() {
+  for (const v of ["13.4.0", "11.10.0", "10.14.1"]) {
+    try {
+      const b = "https://www.gstatic.com/firebasejs/" + v + "/";
+      const [a, au, fs] = await Promise.all([import(b + "firebase-app.js"), import(b + "firebase-auth.js"), import(b + "firebase-firestore.js")]);
+      return { ...a, ...au, ...fs };
+    } catch (e) { console.warn("Firebase SDK " + v + " load nahi hua", e); }
+  }
+  throw Error("Firebase load nahi ho paya. Internet, VPN ya ad-blocker check karein.");
+}
+let SDK;
+try { SDK = await loadSDK(); }
+catch (e) {
+  const b = document.getElementById("auth-msg");
+  if (b) { b.innerHTML = "<div><b>Site load nahi hui</b><span>" + e.message + " Page refresh karein.</span></div>"; b.hidden = false; }
+  throw e;
+}
+const { initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, getFirestore, doc, addDoc, updateDoc, deleteDoc, writeBatch, collection, getDocs, serverTimestamp, query, orderBy, limit, getCountFromServer } = SDK;
 
 const firebaseConfig = {
   apiKey: "AIzaSyBY6MlDc_Im52L66ZpRfyPToLzYZPd2YbI",
@@ -241,6 +257,7 @@ const AUTH_ERR = {
   "auth/too-many-requests": "Bahut zyada try ho gaye. Thodi der baad dobara try karein."
 };
 function friendly(e) {
+  if (String(e?.code || "").startsWith("auth/requests-from-referer")) return "Google Cloud Console > APIs & Services > Credentials mein Browser API key ke HTTP referrer restriction mein apni site (USERNAME.github.io/*) add karein.";
   if (AUTH_ERR[e?.code]) return AUTH_ERR[e.code];
   if (e?.code === "permission-denied") return "Permission denied. Firestore rules aur admin email check karein.";
   return e?.message || "Kuch galat hua.";
