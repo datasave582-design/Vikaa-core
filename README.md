@@ -60,3 +60,13 @@ Nine industry demos are included: Medical Pharmacy, Cosmetic Beauty Boutique, Ba
 Demo login for the general retail pages: `admin` / `demo123`. This is only a demonstration gate and is not secure production authentication. Medical and Cosmetic retain their own in-demo staff login workflows. School includes role preview; Clinic includes OPD/token workflow. Data remains browser-local. Do not use fictional demo records as real patient, student, or customer information.
 
 The nine demos are separate industry previews, but a final customer deployment still requires real authentication, server-side permissions, data protection, backup, GST/tax configuration and workflow testing. These previews are not a substitute for production security or regulatory compliance.
+
+
+## Separate industry UI architecture (9 designs)
+Each demo page loads its own stylesheet and JavaScript from `assets/<industry>/`.
+- `style.css`: that industry's original layout plus dedicated design system.
+- `app.js`: original page behavior extracted without changing its business logic.
+- `industry.js`: isolated industry identity and navigation enhancements.
+The nine folders are shoes, hardware, clinic, school, mobile, bakery, clothing, cosmetic, and medical.
+
+Clinic and School have separate preview login gates; the five compact demos retain their own login forms with unique styles, while Cosmetic and Medical use their built-in role-based login views with dedicated styles. Preview credentials are not production authentication.
