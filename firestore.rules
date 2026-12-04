@@ -39,6 +39,16 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // Contact form messages (sirf login user bhej sakta hai)
+    match /enquiries/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'mobile', 'email', 'message', 'createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+        && request.resource.data.mobile is string && request.resource.data.mobile.matches('^[6-9][0-9]{9}$')
+        && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 1000;
+      allow read, update, delete: if isAdmin();
+    }
+
     // Login ke bina bhi visit ginti: har session ka ek record
     match /visits/{id} {
       allow create: if request.resource.data.keys().hasOnly(['vid', 'createdAt'])
