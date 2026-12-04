@@ -61,7 +61,7 @@ const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
 const dl=d=>Math.ceil((new Date(d)-new Date(T))/864e5);
 let db=null,view='dash',cart=[];
 try{const r=localStorage.getItem('medicare1');if(r)db=JSON.parse(r)}catch(e){}
-if(!db){db={n:1000,sales:[],meds:[['Paracetamol 500mg','PCM101',400,120,20,25],['Amoxicillin 250mg','AMX22',45,8,15,95],['Cetirizine 10mg','CTZ09',300,60,15,30],['ORS Powder','ORS77',20,35,10,22],['Azithromycin 500mg','AZT5',-10,12,10,120],['Vicks Vaporub 25g','VKS3',500,40,10,85]].map((a,i)=>({id:i+1,name:a[0],batch:a[1],exp:addD(a[2]),qty:a[3],minq:a[4],mrp:a[5]}))}}
+if(!db){db={n:1000,sales:[],meds:[['Paracetamol 500mg','PCM101',400,120,20,25],['Amoxicillin 250mg','AMX22',45,8,15,95],['Cetirizine 10mg','CTZ09',300,60,15,30],['ORS Powder','ORS77',20,35,10,22],['Azithromycin 500mg','AZT5',-10,12,10,120],['Vicks Vaporub 25g','VKS3',500,40,10,85],["Pantoprazole 40mg", "PAN40", 90, 24, 10, 48], ["Vitamin C 500mg", "VTC5", 120, 35, 10, 55], ["Cough Syrup 100ml", "CS100", 80, 18, 8, 95], ["Antacid Gel", "AG25", 70, 20, 8, 110], ["Diclofenac Gel", "DG30", 60, 16, 8, 85], ["Multivitamin Tablets", "MVT30", 150, 28, 10, 125], ["Eye Drops 10ml", "ED10", 45, 12, 6, 75], ["Bandage Roll", "BR05", 200, 50, 15, 35], ["Digital Thermometer", "DT01", 400, 10, 3, 220]].map((a,i)=>({id:i+1,name:a[0],batch:a[1],exp:addD(a[2]),qty:a[3],minq:a[4],mrp:a[5]}))}}
 const save=()=>{try{localStorage.setItem('medicare1',JSON.stringify(db))}catch(e){}};
 const H=s=>{let h=5381;for(const c of 'mc'+s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
 db.shop=db.shop||{name:'MediCare Medical Store',owner:'',phone:'',addr:'',gst:''};
